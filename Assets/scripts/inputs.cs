@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 public class inputs : MonoBehaviour
 {
     public InputActionProperty testActionValue;
+    public InputActionProperty testActionButton;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -15,5 +16,8 @@ public class inputs : MonoBehaviour
     {
         float value = testActionValue.action.ReadValue<float>();
         Debug.Log("VALUE : " + value);
+
+        bool button = testActionButton.action.IsPressed();
+        Debug.Log("Button : " + button);
     }
 }
