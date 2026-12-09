@@ -62,19 +62,21 @@ public class marker2 : MonoBehaviour
 
     private void Illus()
     {
-        if (Physics.Raycast(tip.position, transform.up, out touch, 1f))
+        if (Physics.Raycast(tip.position, transform.up, out touch, 0.1f))
         {
             if (touch.transform.CompareTag("WallCanvas"))
             {
                 Debug.Log("wall touched");
                 if (currentdrawing == null)
                 {
+                    //will be reworked soon
                     index = 0;
                     currentdrawing = new GameObject().AddComponent<LineRenderer>();
                     currentdrawing.material = drawingMaterial;
                     currentdrawing.startColor = currentdrawing.endColor = penColors[currentColorIndex];
                     currentdrawing.startWidth = currentdrawing.endWidth = penwidth;
                     currentdrawing.positionCount = 1;
+                    currentdrawing.alignment = 0;
                     currentdrawing.SetPosition(0, tip.transform.position);
                 }
                 else
